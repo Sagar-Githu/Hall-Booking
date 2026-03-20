@@ -1,0 +1,218 @@
+/* === 1. OVERLAY & GLASS EFFECT === */
+.booking-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85); /* Darker Dim for better focus */
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.booking-glass {
+  background: rgba(30, 30, 36, 0.95); /* Dark Grey Glass */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto; /* Scroll allow karega agar form lamba ho */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  position: relative;
+  text-align: center;
+  color: white;
+}
+
+/* Scrollbar Styling for Glass Modal */
+.booking-glass::-webkit-scrollbar { width: 6px; }
+.booking-glass::-webkit-scrollbar-thumb { background: #555; border-radius: 3px; }
+
+/* === 2. TITLE & CLOSE BUTTON === */
+.booking-title {
+  color: #fff;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  font-family: 'Segoe UI', sans-serif;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: 0.3s;
+  line-height: 1;
+}
+.close-btn:hover { 
+  color: #ff4d4d; 
+  transform: rotate(90deg);
+}
+
+/* === 3. CONFLICT BOX (Red) === */
+.conflict-box {
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid #ff5252;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  color: #fff;
+  animation: shake 0.4s ease;
+}
+.conflict-header { color: #ff5252; margin-top: 0; }
+.conflict-text { font-size: 1.1rem; margin-bottom: 15px; }
+
+.suggestions { margin-top: 15px; }
+
+/* === 4. CONFIRM & SUCCESS BOX (Green) === */
+.confirm-box {
+  text-align: center;
+  color: white;
+  animation: fadeIn 0.4s ease;
+}
+.confirm-header { 
+  color: #00e676; 
+  margin-bottom: 15px; 
+  font-size: 1.5rem; 
+}
+.confirm-details p { margin: 8px 0; color: #ccc; }
+
+.confirm-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* === 5. PAYMENT FORM STYLES === */
+.payment-modal-container {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modern-input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.modern-input-group label {
+  color: #aaa;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Inputs & Selects */
+.neon-input, .neon-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #444;
+  color: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+  width: 100%;
+  box-sizing: border-box; /* Important for padding */
+}
+
+.neon-input:focus, .neon-select:focus {
+  border-color: #b14fff;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(177, 79, 255, 0.3);
+}
+
+/* Remaining Amount Box */
+.remaining-box {
+  font-weight: bold;
+  font-size: 1.1rem;
+  background: rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+/* Status Badges */
+.status-badge {
+  text-align: center;
+  padding: 8px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.status-badge.pending { background: rgba(255, 152, 0, 0.15); color: #ffab00; border: 1px solid #ffab00; }
+.status-badge.partial { background: rgba(33, 150, 243, 0.15); color: #00e5ff; border: 1px solid #00e5ff; }
+.status-badge.full { background: rgba(0, 230, 118, 0.15); color: #00ff88; border: 1px solid #00ff88; }
+
+/* === 6. BUTTONS === */
+.glow-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #b14fff, #6a00ff);
+  border: none;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(177, 79, 255, 0.4);
+  transition: 0.3s;
+  margin-top: 10px;
+}
+.glow-btn:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 20px rgba(106, 0, 255, 0.6);
+}
+.glow-btn:disabled {
+  background: #444;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.final-save-btn {
+  flex: 1;
+  background: #00e676;
+  color: #000;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  flex: 1;
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.cancel-btn:hover { background: #444; }
+
+/* === 7. ANIMATIONS === */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shake { 
+  0% { transform: translateX(0); } 
+  25% { transform: translateX(-5px); } 
+  50% { transform: translateX(5px); } 
+  100% { transform: translateX(0); } 
+}
